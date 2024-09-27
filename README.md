@@ -9,4 +9,8 @@ A *bulleted* list:
 - People can make their favorite combinations of the ingredients provided
 - People can bring in their own ingredients for the restaurant to process. For example, a guest caught a fish today and wants the restaurant to help cook it
 
+
+## User Stories
+- As a user, I want to be able to add a dish to my order and the name, the cost and list of ingredients of that dish.
+
 <!--An example of text with **bold** and *italic* fonts. --> 
