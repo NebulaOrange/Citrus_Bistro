@@ -4,8 +4,10 @@ import java.util.ArrayList;
 
 public class Order {
     private String name;
+    private double dishPrice;
     private double finalPrice;
     private ArrayList<Dish> order;
+ 
 
     
     /* 
@@ -14,6 +16,7 @@ public class Order {
      */ 
     public Order(String name){
         this.name = name;
+        dishPrice = 0;
         finalPrice = 0;
         order = new ArrayList<>();
 
@@ -24,7 +27,14 @@ public class Order {
      */
 
     public void addOrder(Dish dish){
-        //stub
+        dish.updatePrice();
+        dish.getPrice();
+
+        this.dishPrice = dish.getPrice();
+        this.finalPrice = this.finalPrice + this.dishPrice;
+        order.add(dish);
+        
+        
     }
 
     /*
@@ -32,15 +42,19 @@ public class Order {
      */
 
     public String getName(){
-        return ""; //stub
+        return name; 
     }
 
     /*
-     * EFFECTS: returns the price
+     * EFFECTS: returns the final price
      */
 
     public double getFinalPrice(){
-        return 0; //stub
+        return finalPrice; 
+    }
+
+    public ArrayList<Dish> getDishes(){
+        return null;
     }
 
     
