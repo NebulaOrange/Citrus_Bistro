@@ -16,7 +16,7 @@ public class TestOrder {
     void testConstructor() {
 
         assertEquals(0, testOrder.getFinalPrice(),0.001);
-        assertEquals("", testOrder.getName());
+        assertEquals("Orange", testOrder.getName());
         
     }
 
