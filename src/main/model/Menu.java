@@ -22,7 +22,6 @@ public class Menu {
 
     /*
      * MODIFIES: this.
-     * EFFECTS: returns the price of given food
      */
     public void updatePrice(String dish){
         
@@ -34,5 +33,12 @@ public class Menu {
      */
     public double getPrice(){
         return 0;//stub
+    }
+
+    /*
+     * EFFECTS: returns the name
+     */
+    public String getName(){
+        return "";//stub
     }
 }
