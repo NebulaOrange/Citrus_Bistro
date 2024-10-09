@@ -2,6 +2,9 @@ package model;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.Assert.assertEquals;
+
+import java.util.ArrayList;
+
 import org.junit.jupiter.api.BeforeEach;
 
 public class TestOrder {
@@ -31,7 +34,11 @@ public class TestOrder {
         testOrder.addOrder(humburger);
         
         assertEquals(7.77, testOrder.getFinalPrice(),0.001);
-        
+
+        ArrayList<Dish> dishes = testOrder.getDishes();
+        assertEquals(humburger, dishes.get(0));
+        assertEquals(1, dishes.size());
+
     }
 
     @Test
