@@ -13,8 +13,8 @@ public class BistroApp {
 
     // EFFECTS: runs the bistro application
     public BistroApp() {
-        runApp(); 
-    
+        runApp();
+
     }
 
     // MODIFIES: this
@@ -23,7 +23,7 @@ public class BistroApp {
     private void runApp() {
         boolean keepOrdering = true;
         String command = null;
-        order = new Order("Orange");//todo
+        order = new Order("Orange");// todo
 
         initial();
 
@@ -36,7 +36,7 @@ public class BistroApp {
             } else {
                 readCommand(command);
             }
-            
+
         }
         System.out.println("Wish you have a good night.");
     }
@@ -51,7 +51,8 @@ public class BistroApp {
         System.out.println("Welcome to our bistro, here are your opitions:");
         System.out.println("\t1 -> order");
         System.out.println("\t2 -> delete order");
-        System.out.println("\t3 -> check receipt");
+        System.out.println("\t3 -> view order");
+        System.out.println("\t4 -> check receipt");
         System.out.println("\t7 -> quit");
     }
 
@@ -63,17 +64,18 @@ public class BistroApp {
         } else if (command.contentEquals("2")) {
             deleteOrder();
         } else if (command.contentEquals("3")) {
+            viewMyOrder();
+        } else if (command.contentEquals("4")) {
             receipt();
         } else {
             System.out.println("Not a valid opition");
         }
     }
 
-    private void deleteOrder() {
+    private void viewMyOrder() {
         System.out.println("Your order are:");
-
         ArrayList<Dish> orders = new ArrayList<>();
-        int orderSize; 
+        int orderSize;
 
         orders = order.getDishes();
         orderSize = orders.size();
@@ -81,58 +83,66 @@ public class BistroApp {
             System.out.print(orders.get(0).getName() + " ");
         } else {
             for (int i = 0; i < orderSize; i++) {
-                System.out.print(orders.get(i).getName() + " and ");
+                System.out.print(orders.get(i).getName() + " ");
             }
         }
+
+        System.out.println("");
+
+    }
+
+    private void deleteOrder() {
+        viewMyOrder();
+        ArrayList<Dish> orders = new ArrayList<>();
+        int orderSize;
+
+        orders = order.getDishes();
+        orderSize = orders.size();
 
         System.out.println("");
         System.out.println("\t1 -> delete the recent order");
         String command = input.next();
 
-         if (command.contentEquals("1")) {
+        if (command.contentEquals("1")) {
             if (orderSize == 1) {
                 order.deleteOrder(orders.get(0));
             } else {
                 for (int i = 0; i < orderSize; i++) {
-                    if (i == orderSize - 1){
+                    if (i == orderSize - 1) {
                         order.deleteOrder(orders.get(i));
                     }
                 }
             }
-            
+
         } else {
             System.out.println("Not a valid opition");
         }
     }
 
-
-    
-
     // MODIFIES: this
     // EFFECTS: making the order
     private void makeOrder() {
-        
+
         System.out.println("Here are your menu:");
         System.out.println("\tcB -> chickenBurger");
         System.out.println("\tfB -> fishBurger");
         System.out.println("\tcW -> chickenWarp");
         System.out.println("\thB -> hamburger");
-        
+
         String command = input.next();
-        
 
         if (command.equals("cB")) {
-            
+
             Dish chickenB = new Dish("chickenBurger");
             order.addOrder(chickenB);
 
         } else if (command.contentEquals("fB")) {
-            
+
             Dish fishB = new Dish("fishBurger");
             order.addOrder(fishB);
 
         } else if (command.contentEquals("cW")) {
-            
+
             Dish chickenW = new Dish("chickenBurger");
             order.addOrder(chickenW);
 
@@ -146,24 +156,11 @@ public class BistroApp {
         }
     }
 
-    //EFFECTS: print out the receipt with the order so far
-    //and bill payment
+    // EFFECTS: print out the receipt with the order so far
+    // and bill payment
     private void receipt() {
-        System.out.println("Your order are:");
+        viewMyOrder();
 
-        ArrayList<Dish> orders = new ArrayList<>();
-        int orderSize; 
-
-        orders = order.getDishes();
-        orderSize = orders.size();
-        if (orderSize == 1) {
-            System.out.print(orders.get(0).getName() + " ");
-        } else {
-            for (int i = 0; i < orderSize; i++) {
-                System.out.print(orders.get(i).getName() + "  ");
-            }
-        }
-        
         System.out.println("");
         System.out.println("Total fee are: " + order.getFinalPrice() + "$");
         System.out.println("");
