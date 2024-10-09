@@ -7,6 +7,7 @@ public class Order {
     private double dishPrice;
     private double finalPrice;
     private ArrayList<Dish> order;
+    public Object getDishes;
 
     /*
      * MODIFIES: this

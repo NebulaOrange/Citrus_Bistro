@@ -15,7 +15,7 @@ public class TestDish {
     
 
     @BeforeEach
-    void runBefore(){
+    void runBefore() {
         testDish = new Dish("hamburger");
         testDishWithfish = new Dish("fishBurger");
         testDishWithChicken = new Dish("chickenBurger");
@@ -39,7 +39,7 @@ public class TestDish {
     }
 
     @Test
-    void updatePriceTest(){
+    void updatePriceTest() {
         testDish.updatePrice();
         assertEquals(7.77, testDish.getPrice(), 0.001);
 
