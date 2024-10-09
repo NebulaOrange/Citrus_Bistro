@@ -12,7 +12,7 @@ public class Menu {
     double price;// the price of the item 
 
     /*
-     * MODIFIES: initial items name sets to "", initial price sets to 0.
+     * MODIFIES: this.
      */
     public Menu(){
         itemName = "";
@@ -21,10 +21,18 @@ public class Menu {
     }
 
     /*
-     * EFFECTS: returns a string representation of menu
+     * MODIFIES: this.
+     * EFFECTS: returns the price of given food
      */
-    public String toString(){
-        return "";
+    public void updatePrice(String dish){
+        
         //todo
+    }
+
+    /*
+     * EFFECTS: returns the price
+     */
+    public double getPrice(){
+        return 0;//stub
     }
 }
