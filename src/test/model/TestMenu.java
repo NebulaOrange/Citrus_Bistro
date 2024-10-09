@@ -24,11 +24,11 @@ public class TestMenu {
 
     @Test
     void updatePriceTest(){
-        testMenu.updatePrice("ham");
-        assertEquals(2.77, testMenu.getPrice(), 0.001);
+        testMenu.updatePrice("hamburger");
+        assertEquals(7.77, testMenu.getPrice(), 0.001);
 
-        testMenu.updatePrice("fish");
-        assertEquals(5.77, testMenu.getPrice(), 0.001);
+        testMenu.updatePrice("fishBurger");
+        assertEquals(3.77, testMenu.getPrice(), 0.001);
         
     }
 
