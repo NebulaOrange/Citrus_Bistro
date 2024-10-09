@@ -35,6 +35,21 @@ public class Order {
     }
 
     /*
+     * EFFECTS: delete the recent dish from the order list
+     */
+
+     public void deleteOrder(Dish dish) {
+        dish.updatePrice();
+        dish.getPrice();
+
+        this.dishPrice = dish.getPrice();
+        this.finalPrice = this.finalPrice - this.dishPrice;
+
+        order.remove(dish);
+
+    }
+
+    /*
      * EFFECTS: returns the name
      */
 
