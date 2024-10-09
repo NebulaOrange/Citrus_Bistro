@@ -20,7 +20,7 @@ public class Order {
     }
 
     /* 
-     * EFFECTS: add an dish to the order list
+     * EFFECTS: add a dish to the order list
      */
 
     public void addOrder(Dish dish){
@@ -39,7 +39,7 @@ public class Order {
      * EFFECTS: returns the price
      */
 
-    public double getPrice(){
+    public double getFinalPrice(){
         return 0; //stub
     }
 
