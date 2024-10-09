@@ -27,7 +27,7 @@ public class Dish {
 
         if (dishName.equals(chickenBurger)) {
             price = 2.77;
-        } else if (dishName.equals(fishBurger)){
+        } else if (dishName.equals(fishBurger)) {
             price = 3.77;
         } else if (dishName.equals(chickenWarp)) {
             price = 5.77;
