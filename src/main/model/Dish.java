@@ -24,14 +24,14 @@ public class Dish {
      * MODIFIES: this.
      */
     public void updatePrice() {
-        //dishName = dish.getName();
-        if (dishName == chickenBurger) {
+
+        if (dishName.equals(chickenBurger)) {
             price = 2.77;
-        } else if (dishName == fishBurger) {
+        } else if (dishName.equals(fishBurger)){
             price = 3.77;
-        } else if (dishName == chickenWarp) {
+        } else if (dishName.equals(chickenWarp)) {
             price = 5.77;
-        } else if (dishName == hamburger) {
+        } else if (dishName.equals(hamburger)) {
             price = 7.77;
         } else {
             price = 0;
