@@ -6,10 +6,15 @@ import org.junit.jupiter.api.BeforeEach;
 
 public class TestOrder {
     private Order testOrder;
+    private Dish humburger;
+    private Dish chickenBurger;
+    private Dish fishBurger;
+    private Dish chickenWarp;
 
     @BeforeEach
     void runBefore(){
         testOrder = new Order("Orange");
+        humburger = new Dish("hamburger");
     }
 
     @Test
@@ -22,19 +27,18 @@ public class TestOrder {
 
     @Test
     void testaddSingleOrder(){
-        Dish humburger = new Dish();
+        
         testOrder.addOrder(humburger);
-
+        
         assertEquals(7.77, testOrder.getFinalPrice(),0.001);
         
     }
 
     @Test
     void testaddMultipleOrder(){
-        Dish humburger = new Dish();
-        Dish chickenBurger = new Dish();
-        Dish fishBurger = new Dish();
-        Dish chickenWarp = new Dish();
+        chickenBurger = new Dish("chickenBurger");
+        fishBurger = new Dish("fishBurger");
+        chickenWarp = new Dish("chickenWarp");
 
         testOrder.addOrder(humburger);
         testOrder.addOrder(chickenBurger);
