@@ -65,6 +65,11 @@ public class Order {
         return finalPrice;
     }
 
+
+    /*
+     * EFFECTS: returns the list of dishes
+     */
+
     public ArrayList<Dish> getDishes() {
         return order;
     }

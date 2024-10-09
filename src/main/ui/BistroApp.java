@@ -72,6 +72,7 @@ public class BistroApp {
         }
     }
 
+    // EFFECTS: showing the order that make so far
     private void viewMyOrder() {
         System.out.println("Your order are:");
         ArrayList<Dish> orders = new ArrayList<>();
@@ -91,6 +92,8 @@ public class BistroApp {
 
     }
 
+    // MODIFIES: this
+    // EFFECTS: delete the most recent order
     private void deleteOrder() {
         viewMyOrder();
         ArrayList<Dish> orders = new ArrayList<>();
