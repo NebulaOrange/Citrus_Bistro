@@ -7,14 +7,12 @@ public class Order {
     private double dishPrice;
     private double finalPrice;
     private ArrayList<Dish> order;
- 
 
-    
-    /* 
+    /*
      * MODIFIES: this
      * EFFECTS: constructs an empty collection of dishes
-     */ 
-    public Order(String name){
+     */
+    public Order(String name) {
         this.name = name;
         dishPrice = 0;
         finalPrice = 0;
@@ -22,40 +20,38 @@ public class Order {
 
     }
 
-    /* 
+    /*
      * EFFECTS: add a dish to the order list
      */
 
-    public void addOrder(Dish dish){
+    public void addOrder(Dish dish) {
         dish.updatePrice();
         dish.getPrice();
 
         this.dishPrice = dish.getPrice();
         this.finalPrice = this.finalPrice + this.dishPrice;
         order.add(dish);
-        
-        
+
     }
 
     /*
      * EFFECTS: returns the name
      */
 
-    public String getName(){
-        return name; 
+    public String getName() {
+        return name;
     }
 
     /*
      * EFFECTS: returns the final price
      */
 
-    public double getFinalPrice(){
-        return finalPrice; 
+    public double getFinalPrice() {
+        return finalPrice;
     }
 
-    public ArrayList<Dish> getDishes(){
-        return null;
+    public ArrayList<Dish> getDishes() {
+        return order;
     }
 
-    
 }
