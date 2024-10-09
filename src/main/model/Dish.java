@@ -14,8 +14,8 @@ public class Dish {
     /*
      * MODIFIES: this.
      */
-    public Dish() {
-        dishName = "";
+    public Dish(String name) {
+        dishName = name;
         price = 0;
 
     }
@@ -23,8 +23,8 @@ public class Dish {
     /*
      * MODIFIES: this.
      */
-    public void updatePrice(String dish) {
-        dishName = dish;
+    public void updatePrice() {
+        //dishName = dish.getName();
         if (dishName == chickenBurger) {
             price = 2.77;
         } else if (dishName == fishBurger) {
