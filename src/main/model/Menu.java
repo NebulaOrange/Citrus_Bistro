@@ -11,6 +11,9 @@ public class Menu {
     private final String hamburger = "hamburger";//available item on the menu
     double price;// the price of the item 
 
+    /*
+     * MODIFIES: initial items name sets to "", initial price sets to 0.
+     */
     public Menu(){
         itemName = "";
         price = 0;
