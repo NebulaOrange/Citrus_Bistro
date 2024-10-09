@@ -53,6 +53,14 @@ public class TestOrder {
         testOrder.addOrder(chickenWarp);
 
         assertEquals(20.08, testOrder.getFinalPrice(),0.001);
+
+
+        ArrayList<Dish> dishes = testOrder.getDishes();
+        assertEquals(humburger, dishes.get(0));
+        assertEquals(chickenBurger, dishes.get(1));
+        assertEquals(fishBurger, dishes.get(2));
+        assertEquals(chickenWarp, dishes.get(3));
+        assertEquals(4, dishes.size());
         
     }
 }
