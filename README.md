@@ -15,7 +15,7 @@ A *bulleted* list:
 - As a user, I want to be able to add a dish to my order.
 - As a user, I want to be able to view the order of what I order so far.
 - As a user, I want to be able to know what is the cost so far.
-- As a user, I want to be able to add a dish to my order with my name on it.
+- As a user, I want to be able to remove the recent dish to my order.
 - As a user, I want to be able to check list of ingredients of my dish
 
 <!--An example of text with **bold** and *italic* fonts. --> 
