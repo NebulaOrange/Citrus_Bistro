@@ -2,6 +2,7 @@ package model;
 
 import java.util.ArrayList;
 
+// Represents an order with customer name, their foods so far and the total cost. 
 public class Order {
     private String name;
     private double dishPrice;
