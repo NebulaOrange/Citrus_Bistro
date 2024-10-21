@@ -16,6 +16,8 @@ A *bulleted* list:
 - As a user, I want to be able to view the order of what I order so far.
 - As a user, I want to be able to know what is the cost so far.
 - As a user, I want to be able to remove the recent dish to my order.
-- As a user, I want to be able to check list of ingredients of my dish
+- As a user, I want to be able to check list of ingredients of my dish.
+- As a user, I want to be able to save my order so far.
+- As a user, I want to be able to reload the saved order.
 
 <!--An example of text with **bold** and *italic* fonts. --> 
