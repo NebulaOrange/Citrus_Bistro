@@ -6,7 +6,7 @@ package persistence;
 
 import org.junit.jupiter.api.Test;
 
-import model.Order;
+import model.*;
 
 import java.io.IOException;
 import java.util.List;
@@ -27,41 +27,41 @@ public class JsonWriterTest extends JsonTest {
     }
 
     @Test
-    void testWriterEmptyWorkroom() {
+    void testWriterEmptyOrder() {
         try {
-            WorkRoom wr = new WorkRoom("My work room");
-            JsonWriter writer = new JsonWriter("./data/testWriterEmptyWorkroom.json");
+            Order od = new Order("My Order");
+            JsonWriter writer = new JsonWriter("./data/testWriterEmptyOrder.json");
             writer.open();
-            writer.write(wr);
+            writer.write(od);
             writer.close();
 
-            JsonReader reader = new JsonReader("./data/testWriterEmptyWorkroom.json");
-            wr = reader.read();
-            assertEquals("My work room", wr.getName());
-            assertEquals(0, wr.numThingies());
+            JsonReader reader = new JsonReader("./data/testWriterEmptyOrder.json");
+            od = reader.read();
+            assertEquals("My Order", od.getName());
+            assertEquals(0, od.numDishes());
         } catch (IOException e) {
             fail("Exception should not have been thrown");
         }
     }
 
     @Test
-    void testWriterGeneralWorkroom() {
+    void testWriterGeneralOrder() {
         try {
-            WorkRoom wr = new WorkRoom("My work room");
-            wr.addThingy(new Thingy("saw", Category.METALWORK));
-            wr.addThingy(new Thingy("needle", Category.STITCHING));
-            JsonWriter writer = new JsonWriter("./data/testWriterGeneralWorkroom.json");
+            Order od = new Order("My Order");
+            od.addDish(new Dish("chickenBurger"));
+            od.addDish(new Dish("fishBurger"));
+            JsonWriter writer = new JsonWriter("./data/testWriterGeneralOrder.json");
             writer.open();
-            writer.write(wr);
+            writer.write(od);
             writer.close();
 
-            JsonReader reader = new JsonReader("./data/testWriterGeneralWorkroom.json");
-            wr = reader.read();
-            assertEquals("My work room", wr.getName());
-            List<Thingy> thingies = wr.getThingies();
-            assertEquals(2, thingies.size());
-            checkThingy("saw", Category.METALWORK, thingies.get(0));
-            checkThingy("needle", Category.STITCHING, thingies.get(1));
+            JsonReader reader = new JsonReader("./data/testWriterGeneralOrder.json");
+            od = reader.read();
+            assertEquals("My Order", od.getName());
+            List<Dish> dishes = od.getDishes();
+            assertEquals(2, dishes.size());
+            checkDish("chickenBurger", dishes.get(0));
+            checkDish("fishBurger",  dishes.get(1));
 
         } catch (IOException e) {
             fail("Exception should not have been thrown");
