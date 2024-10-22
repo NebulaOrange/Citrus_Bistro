@@ -1,14 +1,17 @@
 // Referenced from the JsonSerialization Demo
 // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
 
-package model;
+package persistence;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.IOException;
 import org.junit.jupiter.api.Test;
 
-import persistence.JsonReader;
+import model.Dish;
+import model.Order;
+
+
 import java.util.List;
 
 public class JsonReaderTest extends JsonTest{
@@ -29,7 +32,7 @@ public class JsonReaderTest extends JsonTest{
         JsonReader reader = new JsonReader("./data/testReaderEmptyOrder.json");
         try {
             Order od = reader.read();
-            //assertEquals("My work room", od.getName());
+            assertEquals("My Order", od.getName());
             assertEquals(0, od.numDishes());
         } catch (IOException e) {
             fail("Couldn't read from file");
@@ -41,7 +44,7 @@ public class JsonReaderTest extends JsonTest{
         JsonReader reader = new JsonReader("./data/testReaderGeneralOrder.json");
         try {
             Order od = reader.read();
-            //assertEquals("My work room", dh.getName());
+            assertEquals("My Order", od.getName());
             List<Dish> dishes = od.getDishes();
             assertEquals(2, dishes.size());
             checkDish("chickenBurger", dishes.get(0));

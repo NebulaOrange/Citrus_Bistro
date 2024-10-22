@@ -2,10 +2,12 @@
 // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
 
 
-package model;
+package persistence;
 
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import model.Dish;
 
 public class JsonTest {
     protected void checkDish(String name, Dish dish) {
