@@ -77,5 +77,8 @@ public class Order {
     }
 
 
-
+    // EFFECTS: returns number of dishes in this order
+    public int numDishes() {
+        return dishes.size();
+    }
 }
