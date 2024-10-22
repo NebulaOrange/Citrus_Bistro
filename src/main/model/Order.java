@@ -26,7 +26,7 @@ public class Order {
      * EFFECTS: add a dish to the order list
      */
 
-    public void addOrder(Dish dish) {
+    public void addDish(Dish dish) {
         dish.updatePrice();
         dish.getPrice();
 
