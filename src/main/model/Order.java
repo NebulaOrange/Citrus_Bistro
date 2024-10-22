@@ -2,12 +2,13 @@ package model;
 
 import java.util.ArrayList;
 
+
 // Represents an order with customer name, their foods so far and the total cost. 
 public class Order {
     private String name;
     private double dishPrice;
     private double finalPrice;
-    private ArrayList<Dish> order;
+    private ArrayList<Dish> dishes;
 
     /*
      * MODIFIES: this
@@ -17,7 +18,7 @@ public class Order {
         this.name = name;
         dishPrice = 0;
         finalPrice = 0;
-        order = new ArrayList<>();
+        dishes = new ArrayList<>();
 
     }
 
@@ -31,7 +32,7 @@ public class Order {
 
         this.dishPrice = dish.getPrice();
         this.finalPrice = this.finalPrice + this.dishPrice;
-        order.add(dish);
+        dishes.add(dish);
 
     }
 
@@ -46,7 +47,7 @@ public class Order {
         this.dishPrice = dish.getPrice();
         this.finalPrice = this.finalPrice - this.dishPrice;
 
-        order.remove(dish);
+        dishes.remove(dish);
 
     }
 
@@ -72,7 +73,9 @@ public class Order {
      */
 
     public ArrayList<Dish> getDishes() {
-        return order;
+        return dishes;
     }
+
+
 
 }
