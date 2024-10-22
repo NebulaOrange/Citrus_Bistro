@@ -17,7 +17,7 @@ public class JsonReaderTest extends JsonTest{
     void testReaderNonExistentFile() {
         JsonReader reader = new JsonReader("./data/noSuchFile.json");
         try {
-            Dish dh = reader.read();
+            Order od = reader.read();
             fail("IOException expected");
         } catch (IOException e) {
             // pass
@@ -28,9 +28,9 @@ public class JsonReaderTest extends JsonTest{
     void testReaderEmptyOrder() {
         JsonReader reader = new JsonReader("./data/testReaderEmptyOrder.json");
         try {
-            Dish dh = reader.read();
-            assertEquals("My work room", dh.getName());
-            assertEquals(0, dh.numDishes());
+            Order od = reader.read();
+            //assertEquals("My work room", od.getName());
+            assertEquals(0, od.numDishes());
         } catch (IOException e) {
             fail("Couldn't read from file");
         }
@@ -40,9 +40,9 @@ public class JsonReaderTest extends JsonTest{
     void testReaderGeneralOrder() {
         JsonReader reader = new JsonReader("./data/testReaderGeneralOrder.json");
         try {
-            Dish dh = reader.read();
-            assertEquals("My work room", dh.getName());
-            List<Dish> dishes = dh.getDishes();
+            Order od = reader.read();
+            //assertEquals("My work room", dh.getName());
+            List<Dish> dishes = od.getDishes();
             assertEquals(2, dishes.size());
             checkDish("chickenBurger", dishes.get(0));
             checkDish("fishBurger", dishes.get(1));
