@@ -45,14 +45,14 @@ public class Dish implements Writable{
      * EFFECTS: returns the price
      */
     public double getPrice() {
-        return price;// stub
+        return price;
     }
 
     /*
      * EFFECTS: returns the name
      */
     public String getName() {
-        return dishName;// stub
+        return dishName;
     }
 
     @Override
