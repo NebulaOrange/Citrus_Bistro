@@ -137,22 +137,22 @@ public class BistroApp {
         if (command.equals("cB")) {
 
             Dish chickenB = new Dish("chickenBurger");
-            order.addOrder(chickenB);
+            order.addDish(chickenB);
 
         } else if (command.contentEquals("fB")) {
 
             Dish fishB = new Dish("fishBurger");
-            order.addOrder(fishB);
+            order.addDish(fishB);
 
         } else if (command.contentEquals("cW")) {
 
             Dish chickenW = new Dish("chickenBurger");
-            order.addOrder(chickenW);
+            order.addDish(chickenW);
 
         } else if (command.contentEquals("hB")) {
 
             Dish hamB = new Dish("hamburger");
-            order.addOrder(hamB);
+            order.addDish(hamB);
 
         } else {
             System.out.println("\ttry again!");

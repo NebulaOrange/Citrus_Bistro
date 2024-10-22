@@ -31,7 +31,7 @@ public class TestOrder {
     @Test
     void testaddSingleOrder(){
         
-        testOrder.addOrder(humburger);
+        testOrder.addDish(humburger);
         
         assertEquals(7.77, testOrder.getFinalPrice(),0.001);
 
@@ -44,7 +44,7 @@ public class TestOrder {
     @Test
     void testdeleteSingleOrder(){
         
-        testOrder.addOrder(humburger);
+        testOrder.addDish(humburger);
         
         assertEquals(7.77, testOrder.getFinalPrice(),0.001);
 
@@ -60,10 +60,10 @@ public class TestOrder {
         fishBurger = new Dish("fishBurger");
         chickenWarp = new Dish("chickenWarp");
 
-        testOrder.addOrder(humburger);
-        testOrder.addOrder(chickenBurger);
-        testOrder.addOrder(fishBurger);
-        testOrder.addOrder(chickenWarp);
+        testOrder.addDish(humburger);
+        testOrder.addDish(chickenBurger);
+        testOrder.addDish(fishBurger);
+        testOrder.addDish(chickenWarp);
 
         assertEquals(20.08, testOrder.getFinalPrice(),0.001);
 
@@ -89,10 +89,10 @@ public class TestOrder {
         fishBurger = new Dish("fishBurger");
         chickenWarp = new Dish("chickenWarp");
 
-        testOrder.addOrder(humburger);
-        testOrder.addOrder(chickenBurger);
-        testOrder.addOrder(fishBurger);
-        testOrder.addOrder(chickenWarp);
+        testOrder.addDish(humburger);
+        testOrder.addDish(chickenBurger);
+        testOrder.addDish(fishBurger);
+        testOrder.addDish(chickenWarp);
 
         assertEquals(20.08, testOrder.getFinalPrice(),0.001);
 
