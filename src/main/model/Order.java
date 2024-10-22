@@ -1,10 +1,16 @@
 package model;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+import persistence.Writable;
+
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 
 // Represents an order with customer name, their foods so far and the total cost. 
-public class Order {
+public class Order implements Writable{
     private String name;
     private double dishPrice;
     private double finalPrice;
@@ -80,5 +86,24 @@ public class Order {
     // EFFECTS: returns number of dishes in this order
     public int numDishes() {
         return dishes.size();
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("Dish", dishesToJson());
+        return json;
+    }
+
+    // EFFECTS: returns things in this workroom as a JSON array
+    private JSONArray dishesToJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (Dish ds : dishes) {
+            jsonArray.put(ds.toJson());
+        }
+
+        return jsonArray;
     }
 }

@@ -1,7 +1,10 @@
 package model;
 
+import persistence.Writable;
+import org.json.JSONObject;
+
 //Represents an menu with available food, food price.
-public class Dish {
+public class Dish implements Writable{
 
     // private String name;//Order's name
     private String dishName;// item's name
@@ -50,5 +53,12 @@ public class Dish {
      */
     public String getName() {
         return dishName;// stub
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", dishName);
+        return json;
     }
 }
