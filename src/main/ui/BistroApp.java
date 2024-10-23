@@ -1,19 +1,31 @@
 package ui;
 
+import java.io.IOException;
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
 import model.Dish;
 import model.Order;
 
+import persistence.JsonReader;
+import persistence.JsonWriter;
+
+
+
 //Bistro main application
 public class BistroApp {
+    private static final String JSON_STORE = "./data/order.json";
     private Order order;
     private Scanner input;
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
 
     // EFFECTS: runs the bistro application
     public BistroApp() {
         runApp();
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
 
     }
 
@@ -53,6 +65,8 @@ public class BistroApp {
         System.out.println("\t2 -> delete order");
         System.out.println("\t3 -> view order");
         System.out.println("\t4 -> check receipt");
+        System.out.println("\t5 -> save order to file");
+        System.out.println("\t6 -> load order from file");
         System.out.println("\t7 -> quit");
     }
 
@@ -67,6 +81,10 @@ public class BistroApp {
             viewMyOrder();
         } else if (command.contentEquals("4")) {
             receipt();
+        } else if (command.contentEquals("5")) {
+            saveOrder();
+        } else if (command.contentEquals("6")) {
+            loadOrder();
         } else {
             System.out.println("Not a valid opition");
         }
@@ -168,4 +186,28 @@ public class BistroApp {
         System.out.println("Total fee are: " + order.getFinalPrice() + "$");
         System.out.println("");
     }
+
+    // EFFECTS: saves the order to file
+    private void saveOrder() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(order);
+            jsonWriter.close();
+            System.out.println("Saved " + order.getName() + " to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads order from file
+    private void loadOrder() {
+        try {
+            order = jsonReader.read();
+            System.out.println("Loaded " + order.getName() + " from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
+        }
+    }
+
 }
