@@ -5,8 +5,8 @@ import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-import model.Dish;
-import model.Order;
+
+import model.*;
 
 import persistence.JsonReader;
 import persistence.JsonWriter;
@@ -23,9 +23,11 @@ public class BistroApp {
 
     // EFFECTS: runs the bistro application
     public BistroApp() throws FileNotFoundException {
-        runApp();
         jsonWriter = new JsonWriter(JSON_STORE);
         jsonReader = new JsonReader(JSON_STORE);
+        
+        runApp();
+        
 
     }
 

@@ -5,8 +5,7 @@ import org.json.JSONObject;
 import persistence.Writable;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+
 
 
 // Represents an order with customer name, their foods so far and the total cost. 
