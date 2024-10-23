@@ -19,7 +19,7 @@ public class TestDish {
         testDish = new Dish("hamburger");
         testDishWithfish = new Dish("fishBurger");
         testDishWithChicken = new Dish("chickenBurger");
-        testDishWithChickens = new Dish("chickenWarp");
+        testDishWithChickens = new Dish("chickenWrap");
         testDishWithNothing = new Dish("Nothing");
         
     }

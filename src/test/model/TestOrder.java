@@ -58,7 +58,7 @@ public class TestOrder {
     void testdeleteMultipleOrder() {
         chickenBurger = new Dish("chickenBurger");
         fishBurger = new Dish("fishBurger");
-        chickenWarp = new Dish("chickenWarp");
+        chickenWarp = new Dish("chickenWrap");
 
         testOrder.addDish(humburger);
         testOrder.addDish(chickenBurger);
@@ -87,7 +87,7 @@ public class TestOrder {
     void testaddMultipleOrder() {
         chickenBurger = new Dish("chickenBurger");
         fishBurger = new Dish("fishBurger");
-        chickenWarp = new Dish("chickenWarp");
+        chickenWarp = new Dish("chickenWrap");
 
         testOrder.addDish(humburger);
         testOrder.addDish(chickenBurger);
