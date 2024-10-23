@@ -22,7 +22,7 @@ public class BistroApp {
     private JsonReader jsonReader;
 
     // EFFECTS: runs the bistro application
-    public BistroApp() {
+    public BistroApp() throws FileNotFoundException {
         runApp();
         jsonWriter = new JsonWriter(JSON_STORE);
         jsonReader = new JsonReader(JSON_STORE);
