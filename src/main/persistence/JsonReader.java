@@ -53,7 +53,7 @@ public class JsonReader {
     // MODIFIES: wr
     // EFFECTS: parses thingies from JSON object and adds them to workroom
     private void addDishes(Order od, JSONObject jsonObject) {
-        JSONArray jsonArray = jsonObject.getJSONArray("thingies");
+        JSONArray jsonArray = jsonObject.getJSONArray("Dish");
         for (Object json : jsonArray) {
             JSONObject nextThingy = (JSONObject) json;
             addDish(od, nextThingy);
