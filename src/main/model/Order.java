@@ -86,7 +86,8 @@ public class Order implements Writable {
     public int numDishes() {
         return dishes.size();
     }
-
+    
+    // EFFECTS: returns this as JSON object
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
@@ -95,7 +96,7 @@ public class Order implements Writable {
         return json;
     }
 
-    // EFFECTS: returns things in this workroom as a JSON array
+    // EFFECTS: returns things in this order as a JSON array
     private JSONArray dishesToJson() {
         JSONArray jsonArray = new JSONArray();
 

@@ -55,6 +55,7 @@ public class Dish implements Writable {
         return dishName;
     }
 
+    // EFFECTS: returns this as JSON object
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();

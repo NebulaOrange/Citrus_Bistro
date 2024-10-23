@@ -50,8 +50,8 @@ public class JsonReader {
         return od;
     }
 
-    // MODIFIES: wr
-    // EFFECTS: parses thingies from JSON object and adds them to workroom
+    // MODIFIES: od
+    // EFFECTS: parses dishes from JSON object and adds them to order
     private void addDishes(Order od, JSONObject jsonObject) {
         JSONArray jsonArray = jsonObject.getJSONArray("Dish");
         for (Object json : jsonArray) {
@@ -60,8 +60,8 @@ public class JsonReader {
         }
     }
 
-    // MODIFIES: wr
-    // EFFECTS: parses thingy from JSON object and adds it to workroom
+    // MODIFIES: od
+    // EFFECTS: parses dish from JSON object and adds it to Order
     private void addDish(Order od, JSONObject jsonObject) {
         String name = jsonObject.getString("name");
         Dish dish = new Dish(name);
