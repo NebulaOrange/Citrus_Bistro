@@ -149,7 +149,7 @@ public class BistroApp {
         System.out.println("Here are your menu:");
         System.out.println("\tcB -> chickenBurger");
         System.out.println("\tfB -> fishBurger");
-        System.out.println("\tcW -> chickenWarp");
+        System.out.println("\tcW -> chickenWrap");
         System.out.println("\thB -> hamburger");
 
         String command = input.next();
@@ -166,7 +166,7 @@ public class BistroApp {
 
         } else if (command.contentEquals("cW")) {
 
-            Dish chickenW = new Dish("chickenBurger");
+            Dish chickenW = new Dish("chickenWrap");
             order.addDish(chickenW);
 
         } else if (command.contentEquals("hB")) {

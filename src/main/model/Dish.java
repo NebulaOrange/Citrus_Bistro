@@ -10,7 +10,7 @@ public class Dish implements Writable {
     private String dishName;// item's name
     private final String chickenBurger = "chickenBurger";// available item on the menu
     private final String fishBurger = "fishBurger";// available item on the menu
-    private final String chickenWarp = "chickenWarp";// available item on the menu
+    private final String chickenWrap = "chickenWrap";// available item on the menu
     private final String hamburger = "hamburger";// available item on the menu
     double price;// the price of the item
 
@@ -32,7 +32,7 @@ public class Dish implements Writable {
             price = 2.77;
         } else if (dishName.equals(fishBurger)) {
             price = 3.77;
-        } else if (dishName.equals(chickenWarp)) {
+        } else if (dishName.equals(chickenWrap)) {
             price = 5.77;
         } else if (dishName.equals(hamburger)) {
             price = 7.77;
