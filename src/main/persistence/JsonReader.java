@@ -14,6 +14,7 @@ import org.json.JSONObject;
 
 import model.*;
 
+// Represents a Reader that reads JSON representation of order from file
 public class JsonReader {
     private String source;
 
