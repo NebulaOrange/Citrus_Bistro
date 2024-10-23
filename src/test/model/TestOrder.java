@@ -12,7 +12,7 @@ public class TestOrder {
     private Dish humburger;
     private Dish chickenBurger;
     private Dish fishBurger;
-    private Dish chickenWarp;
+    private Dish chickenWrap;
 
     @BeforeEach
     void runBefore() {
@@ -58,16 +58,16 @@ public class TestOrder {
     void testdeleteMultipleOrder() {
         chickenBurger = new Dish("chickenBurger");
         fishBurger = new Dish("fishBurger");
-        chickenWarp = new Dish("chickenWrap");
+        chickenWrap = new Dish("chickenWrap");
 
         testOrder.addDish(humburger);
         testOrder.addDish(chickenBurger);
         testOrder.addDish(fishBurger);
-        testOrder.addDish(chickenWarp);
+        testOrder.addDish(chickenWrap);
 
         assertEquals(20.08, testOrder.getFinalPrice(),0.001);
 
-        testOrder.deleteOrder(chickenWarp);
+        testOrder.deleteOrder(chickenWrap);
         testOrder.deleteOrder(fishBurger);
         
 
@@ -87,12 +87,12 @@ public class TestOrder {
     void testaddMultipleOrder() {
         chickenBurger = new Dish("chickenBurger");
         fishBurger = new Dish("fishBurger");
-        chickenWarp = new Dish("chickenWrap");
+        chickenWrap = new Dish("chickenWrap");
 
         testOrder.addDish(humburger);
         testOrder.addDish(chickenBurger);
         testOrder.addDish(fishBurger);
-        testOrder.addDish(chickenWarp);
+        testOrder.addDish(chickenWrap);
 
         assertEquals(20.08, testOrder.getFinalPrice(),0.001);
 
@@ -101,7 +101,7 @@ public class TestOrder {
         assertEquals(humburger, dishes.get(0));
         assertEquals(chickenBurger, dishes.get(1));
         assertEquals(fishBurger, dishes.get(2));
-        assertEquals(chickenWarp, dishes.get(3));
+        assertEquals(chickenWrap, dishes.get(3));
         assertEquals(4, dishes.size());
         
     }
