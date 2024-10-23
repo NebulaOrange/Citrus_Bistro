@@ -14,7 +14,7 @@ import model.Order;
 
 import java.util.List;
 
-public class JsonReaderTest extends JsonTest{
+public class JsonReaderTest extends JsonTest {
     
     @Test
     void testReaderNonExistentFile() {

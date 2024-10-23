@@ -4,7 +4,7 @@ import persistence.Writable;
 import org.json.JSONObject;
 
 //Represents an menu with available food, food price.
-public class Dish implements Writable{
+public class Dish implements Writable {
 
     // private String name;//Order's name
     private String dishName;// item's name

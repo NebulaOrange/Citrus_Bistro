@@ -9,7 +9,7 @@ import java.util.ArrayList;
 
 
 // Represents an order with customer name, their foods so far and the total cost. 
-public class Order implements Writable{
+public class Order implements Writable {
     private String name;
     private double dishPrice;
     private double finalPrice;
