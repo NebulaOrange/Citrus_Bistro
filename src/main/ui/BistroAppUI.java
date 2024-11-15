@@ -34,23 +34,32 @@ public class BistroAppUI extends JFrame {
 
     }
 
+    // starts the application
+	public static void main(String[] args) {
+		new BistroAppUI();
+	}
+
     // MODIFIES: this
     // EFFECTS: draws the JFrame window where this BistroAppUI will operate
     private void initializeGraphics() {
-        setLayout(new BorderLayout());
-        setMinimumSize(new Dimension(WIDTH, HEIGHT));
-        createButton();
+        desktop = new JDesktopPane();
+		desktop.addMouseListener(new DesktopFocusAction());
+		controlPanel = new JInternalFrame("Order Panel", true, false, false, false);
+		controlPanel.setLayout(new BorderLayout());
+
+        setContentPane(desktop);
+		setTitle("CPSC 210: BistTroApp");
+		setSize(WIDTH, HEIGHT);
+
+        controlPanel.pack();
+		controlPanel.setVisible(true);
+		desktop.add(controlPanel);
+
+        setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+		centreOnScreen();
+		setVisible(true);
     }
 
-    private void createButton() {
-        JPanel dishArea = new JPanel();
-        dishArea.setLayout(new GridLayout(0,1));
-		dishArea.setSize(new Dimension(0, 0));
-		add(dishArea, BorderLayout.SOUTH);
-        
-        
-    
-    }
 
     // MODIFIES: this
     // EFFECTS: instantiates dishs with ArrayList
@@ -58,4 +67,26 @@ public class BistroAppUI extends JFrame {
     private void initializeFields() {
         dishs = new ArrayList<Dish>();
     }
+
+    /**
+	 * Represents action to be taken when user clicks desktop
+	 * to switch focus. (Needed for key handling.)
+	 */
+	private class DesktopFocusAction extends MouseAdapter {
+		@Override
+		public void mouseClicked(MouseEvent e) {
+			BistroAppUI.this.requestFocusInWindow();
+		}
+	}
+
+
+    /**
+	 * Helper to centre main application window on desktop
+	 */
+	private void centreOnScreen() {
+		int width = Toolkit.getDefaultToolkit().getScreenSize().width;
+		int height = Toolkit.getDefaultToolkit().getScreenSize().height;
+		setLocation((width - getWidth()) / 2, (height - getHeight()) / 2);
+	}
+	
 }
