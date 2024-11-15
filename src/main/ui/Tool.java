@@ -1,10 +1,9 @@
 // Referenced from the SimpleDrawingPlayer
 // https://github.students.cs.ubc.ca/CPSC210/SimpleDrawingPlayer-Starter.git
 
-package ui.tools;
+package ui;
 
 import javax.swing.*;
-import ui.BistroAppUI;
 
 public abstract class Tool {
     protected JButton button;
