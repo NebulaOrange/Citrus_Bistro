@@ -1,3 +1,6 @@
+// Referenced from the AlarmSystem and SimpleDrawingPlayer
+// https://github.students.cs.ubc.ca/CPSC210/AlarmSystem.git
+
 package ui;
 
 import java.awt.Component;

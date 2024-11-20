@@ -26,9 +26,11 @@ public class BistroAppUI extends JFrame {
     private JComboBox<String> printCombo;
     private JDesktopPane desktop;
     private JInternalFrame controlPanel;
+    private String name;
 
     public BistroAppUI() {
         super("BistroApp");
+        name = "";
         initializeFields();
         initializeGraphics();
         menu();
@@ -62,7 +64,7 @@ public class BistroAppUI extends JFrame {
     private void addButtonPanel() {
         JPanel buttonPanel = new JPanel();
         buttonPanel.setLayout(new GridLayout(4, 2));
-        // buttonPanel.add(new JButton(new AddDishs()));
+        buttonPanel.add(new JButton(new PlaceOrder()));
         // buttonPanel.add(new JButton(new RemoveDishs()));
         // buttonPanel.add(new JButton(new AddDishs()));
         // buttonPanel.add(new JButton(new DisarmAction()));
@@ -88,7 +90,7 @@ public class BistroAppUI extends JFrame {
 
         controlPanel.pack();
         controlPanel.setVisible(true);
-        controlPanel.setSize(200,150);
+        controlPanel.setSize(200, 150);
         desktop.add(controlPanel);
 
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
@@ -127,4 +129,33 @@ public class BistroAppUI extends JFrame {
     public static void main(String[] args) {
         new BistroAppUI();
     }
+
+    private class PlaceOrder extends AbstractAction {
+
+
+        PlaceOrder() {
+            super("Place a order");
+
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            name = JOptionPane.showInputDialog(null,
+                    "What's your name?",
+                    "Enter your name",
+                    JOptionPane.QUESTION_MESSAGE);
+            // try {
+            if (name != null) {
+                Order od = new Order(name);
+                desktop.add(new OrderUI(od, BistroAppUI.this));
+
+                // }
+                // } catch (DuplicateSensorException e) {
+                // JOptionPane.showMessageDialog(null, e.getMessage(), "System Error",
+                // JOptionPane.ERROR_MESSAGE);
+                // }
+            }
+        }
+    }
+
 }
