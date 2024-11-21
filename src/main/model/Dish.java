@@ -8,10 +8,10 @@ public class Dish implements Writable {
 
     // private String name;//Order's name
     private String dishName;// item's name
-    private final String chickenBurger = "chickenBurger";// available item on the menu
-    private final String fishBurger = "fishBurger";// available item on the menu
-    private final String chickenWrap = "chickenWrap";// available item on the menu
-    private final String hamburger = "hamburger";// available item on the menu
+    private final String chickenBurger = "ChickenBurger";// available item on the menu
+    private final String fishBurger = "FishBurger";// available item on the menu
+    private final String chickenWrap = "ChickenWrap";// available item on the menu
+    private final String hamburger = "Hamburger";// available item on the menu
     double price;// the price of the item
 
     /*
