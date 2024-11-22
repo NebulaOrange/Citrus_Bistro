@@ -57,8 +57,7 @@ public class OrderUI extends JInternalFrame {
 
     private void orderStatus() {
         orderStatus = new JTextArea();
-        orderStatus.setEditable(true);
-        orderStatus.setAlignmentX(CENTER_ALIGNMENT);
+        orderStatus.setEditable(false);
     }
 
     private void getCp() {
@@ -83,12 +82,14 @@ public class OrderUI extends JInternalFrame {
         JPanel panel = new JPanel(new BorderLayout());
         JButton removeRecentOrder = new JButton(new RemoveRecentOrder());
         JButton viewOrder = new JButton(new ViewOrder());
+        JTextArea price = new  JTextArea();
         panel.add(new JTextArea());
         panel.add(new JPanel(new BorderLayout(10, 20)) {
             {
                 add(orderStatus);
                 add(removeRecentOrder, BorderLayout.EAST);
                 add(viewOrder, BorderLayout.SOUTH); 
+                //add(orderStatus, BorderLayout.WEST);
                 
             }
         }, BorderLayout.PAGE_START);
@@ -104,7 +105,9 @@ public class OrderUI extends JInternalFrame {
 
         @Override
         public void actionPerformed(ActionEvent e) {
-            //todo
+            String fn = String.format("%.2f", od.getFinalPrice());
+            
+            orderStatus.setText(orderStatus.getText() + " \n" + fn );
 
         }
     }
@@ -181,8 +184,7 @@ public class OrderUI extends JInternalFrame {
         public void actionPerformed(ActionEvent e) {
             String nexts = "";
             od.addDish(new Dish(dish.getName()));
-            //dish.updatePrice();
-            //dishs.add(dish);
+            
 
             for (Dish next : od.getDishes()) {
                 nexts = next.getName();
