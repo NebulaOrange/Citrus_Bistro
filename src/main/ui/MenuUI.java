@@ -24,6 +24,7 @@ public class MenuUI extends JInternalFrame {
 
         theParent = parent;
 
+        toFront();
         setSize(WIDTH, HEIGHT);
         setPosition(parent);
         setVisible(true);

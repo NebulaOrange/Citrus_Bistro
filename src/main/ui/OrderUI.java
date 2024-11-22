@@ -27,7 +27,7 @@ import java.util.List;
 import java.util.ArrayList;
 
 public class OrderUI extends JInternalFrame {
-    private static final int WIDTH = 750;
+    private static final int WIDTH = 700;
     private static final int HEIGHT = 400;
     private static final int LOC = 100;
     private static final String JSON_STORE = "./data/order.json";
@@ -61,7 +61,6 @@ public class OrderUI extends JInternalFrame {
 
         setSize(WIDTH, HEIGHT);
         setPosition(parent);
-        // orderCount++;
         setVisible(true);
     }
 
@@ -225,7 +224,7 @@ public class OrderUI extends JInternalFrame {
     // }
 
     private void setPosition(Component parent) {
-        setLocation(LOC, parent.getHeight() / 2 - LOC);
+        setLocation(LOC / 2, parent.getHeight() / 2 - LOC);
     }
 
     private class OrderNow extends AbstractAction {

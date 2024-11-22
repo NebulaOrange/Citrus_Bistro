@@ -1,6 +1,7 @@
 // Referenced from the AlarmSystem and SimpleDrawingPlayer
 // https://github.students.cs.ubc.ca/CPSC210/AlarmSystem.git
 // https://github.students.cs.ubc.ca/CPSC210/SimpleDrawingPlayer-Starter.git
+// https://www.freepik.com/free-vector/hand-drawn-kawaii-food-collection_26386716.htm#fromView=keyword&page=1&position=15&uuid=f34b0e54-2ba1-460d-82ee-a14e50682f0a&new_detail=true
 
 package ui;
 
@@ -14,27 +15,31 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.IOException;
 
+
 /**
  * Represents application's main window frame.
  */
 
 public class BistroAppUI extends JFrame {
-    public static final int WIDTH = 1000;
-    public static final int HEIGHT = 700;
+    public static final int WIDTH = 800;
+    public static final int HEIGHT = 800;
     private List<Dish> dishs;
     private Order order;
-    private KeyPad kp;
-    private JComboBox<String> printCombo;
     private JDesktopPane desktop;
     private JInternalFrame controlPanel;
     private String name;
+    
+    
 
     public BistroAppUI() {
         super("BistroApp");
-        name = "";
+        
+
         initializeFields();
+        
         initializeGraphics();
         menu();
+        
         addButtonPanel();
 
     }
@@ -42,6 +47,7 @@ public class BistroAppUI extends JFrame {
     private void menu() {
 
         addMenu();
+       
 
     }
 
@@ -53,10 +59,13 @@ public class BistroAppUI extends JFrame {
     private void addMenu() {
         MenuUI menuUI = new MenuUI(this);
         desktop.add(menuUI);
+        menuUI.toFront();
+        setVisible(true);
 
         MenuInfoUI menuInfo = new MenuInfoUI();
 
         menuUI.add(menuInfo, BorderLayout.NORTH);
+       
     }
 
     /**
@@ -94,18 +103,41 @@ public class BistroAppUI extends JFrame {
         controlPanel.setSize(200, 150);
         desktop.add(controlPanel);
 
+        getImageLabel();
+        
+
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         centreOnScreen();
-        setVisible(true);
+        //setVisible(true);
+        
+    }
+
+    private void getImageLabel() {
+        ImageIcon cutie = new ImageIcon("./data/7186445.jpg");
+        Image image = cutie.getImage();
+        Image scimg = image.getScaledInstance(800, 800,  Image.SCALE_SMOOTH);
+
+        cutie = new ImageIcon(scimg);
+        JLabel imageLabel = new JLabel(cutie);
+        
+        imageLabel.setVisible(true);
+        imageLabel.setSize(800,800);
+        
+        
+        desktop.add(imageLabel);
+        
     }
 
     // MODIFIES: this
     // EFFECTS: instantiates dishs with ArrayList
     // this method is called by the BistroAppUI constructor
     private void initializeFields() {
+        name = "";
         dishs = new ArrayList<Dish>();
+        
     }
 
+    
     /**
      * Represents action to be taken when user clicks desktop
      * to switch focus. (Needed for key handling.)
@@ -147,7 +179,10 @@ public class BistroAppUI extends JFrame {
             try {
                 if (name != null) {
                     Order od = new Order(name);
-                    desktop.add(new OrderUI(od, BistroAppUI.this));
+                    OrderUI Ui = new OrderUI(od, BistroAppUI.this);
+                    //desktop.add(new OrderUI(od, BistroAppUI.this));
+                    desktop.add(Ui);
+                    Ui.toFront();
 
                 }
             } catch (IOException y) {
