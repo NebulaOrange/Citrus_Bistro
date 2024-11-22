@@ -62,10 +62,10 @@ public class OrderUI extends JInternalFrame {
     }
 
     private void getCp() {
-        JButton orderButtom = new JButton(new orderNow(dish));
-        JButton orderButtom1 = new JButton(new orderNow(dish1));
-        JButton orderButtom2 = new JButton(new orderNow(dish2));
-        JButton orderButtom3 = new JButton(new orderNow(dish3));
+        JButton orderButtom = new JButton(new OrderNow(dish));
+        JButton orderButtom1 = new JButton(new OrderNow(dish1));
+        JButton orderButtom2 = new JButton(new OrderNow(dish2));
+        JButton orderButtom3 = new JButton(new OrderNow(dish3));
 
         Container cp = getContentPane();
 
@@ -81,7 +81,7 @@ public class OrderUI extends JInternalFrame {
 
     private JScrollPane getScrollPane() {
         JPanel panel = new JPanel(new BorderLayout());
-        JButton removeRecentOrder = new JButton(new removeRecentOrder());
+        JButton removeRecentOrder = new JButton(new RemoveRecentOrder());
         panel.add(new JTextArea());
         panel.add(new JPanel(new GridLayout(1, 0)) {
             {
@@ -93,9 +93,9 @@ public class OrderUI extends JInternalFrame {
         return scrollPane;
     }
 
-    private class removeRecentOrder extends AbstractAction {
+    private class RemoveRecentOrder extends AbstractAction {
 
-        removeRecentOrder() {
+        RemoveRecentOrder() {
             super("remove the recent order");
         }
 
@@ -153,10 +153,10 @@ public class OrderUI extends JInternalFrame {
         setLocation(LOC * orderCount, parent.getHeight() / 2 + LOC * orderCount / 5);
     }
 
-    private class orderNow extends AbstractAction {
+    private class OrderNow extends AbstractAction {
         Dish dish = new Dish("Hambuerger");
 
-        orderNow(Dish dish) {
+        OrderNow(Dish dish) {
             super(dish.getName());
             this.dish = new Dish(dish.getName());
         }
