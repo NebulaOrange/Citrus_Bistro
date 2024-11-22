@@ -5,6 +5,8 @@
 package ui;
 
 import java.awt.event.ActionEvent;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.awt.*;
 
 import javax.swing.AbstractAction;
@@ -18,6 +20,9 @@ import javax.swing.JPanel;
 
 import model.Dish;
 import model.Order;
+import persistence.JsonReader;
+import persistence.JsonWriter;
+
 import java.util.List;
 import java.util.ArrayList;
 
@@ -25,7 +30,9 @@ public class OrderUI extends JInternalFrame {
     private static final int WIDTH = 750;
     private static final int HEIGHT = 400;
     private static final int LOC = 100;
-    private static int orderCount = 0;
+    private static final String JSON_STORE = "./data/order.json";
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
     private Order od;
     private JTextArea orderStatus;
     private String name;
@@ -35,8 +42,11 @@ public class OrderUI extends JInternalFrame {
     private Dish dish3;
     private List<Dish> dishs;
 
-    public OrderUI(Order od, Component parent) {
+    public OrderUI(Order od, Component parent) throws FileNotFoundException {
         super(od.getName() + "'s order", true, true, false, false);
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
+
         dish = new Dish("ChickenBurger");
         dish1 = new Dish("FishBurger");
         dish2 = new Dish("ChickenWrap");
@@ -51,7 +61,7 @@ public class OrderUI extends JInternalFrame {
 
         setSize(WIDTH, HEIGHT);
         setPosition(parent);
-        orderCount++;
+        // orderCount++;
         setVisible(true);
     }
 
@@ -82,17 +92,68 @@ public class OrderUI extends JInternalFrame {
         JPanel panel = new JPanel(new BorderLayout());
         JButton removeRecentOrder = new JButton(new RemoveRecentOrder());
         JButton viewOrder = new JButton(new ViewOrder());
+        JButton saveOrder = new JButton(new SaveOrder());
+        JButton loadOrder = new JButton(new LoadOrder());
         panel.add(new JTextArea());
         panel.add(new JPanel(new BorderLayout(10, 20)) {
             {
                 add(orderStatus);
                 add(removeRecentOrder, BorderLayout.EAST);
-                add(viewOrder, BorderLayout.SOUTH); 
-                 
+                add(viewOrder, BorderLayout.SOUTH);
+                add(saveOrder, BorderLayout.WEST);
+                add(loadOrder, BorderLayout.NORTH);
+
             }
         }, BorderLayout.PAGE_START);
         JScrollPane scrollPane = new JScrollPane(panel);
         return scrollPane;
+    }
+
+    private class SaveOrder extends AbstractAction {
+
+        SaveOrder() {
+            super("Save the order");
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            try {
+                jsonWriter.open();
+                jsonWriter.write(od);
+                jsonWriter.close();
+            } catch (FileNotFoundException y) {
+                System.out.println("Unable to write to file: " + JSON_STORE);
+            }
+
+        }
+    }
+
+    private class LoadOrder extends AbstractAction {
+
+        LoadOrder() {
+            super("Load the order");
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            orderStatus.setText("");
+            try {
+                od = jsonReader.read();
+                if (od.getName().equals(name)) {
+                    String nexts = "";
+
+                    for (Dish next : od.getDishes()) {
+                        nexts = next.getName();
+                        orderStatus.setText(orderStatus.getText() + " \n" + nexts);
+                    }
+
+                }
+
+            } catch (IOException y) {
+                System.out.println("Unable to read from file: " + JSON_STORE);
+            }
+
+        }
     }
 
     private class ViewOrder extends AbstractAction {
@@ -104,8 +165,8 @@ public class OrderUI extends JInternalFrame {
         @Override
         public void actionPerformed(ActionEvent e) {
             String fn = String.format("%.2f", od.getFinalPrice());
-            
-            orderStatus.setText(orderStatus.getText() + " \n" + fn );
+
+            orderStatus.setText(orderStatus.getText() + " \n" + fn);
 
         }
     }
@@ -123,19 +184,17 @@ public class OrderUI extends JInternalFrame {
             orderStatus.setText("");
             dishs = od.getDishes();
             orderSize = dishs.size();
-            
 
             if (orderSize >= 1) {
                 od.deleteOrder(dishs.get(orderSize - 1));
 
                 for (Dish next : od.getDishes()) {
                     nexts = next.getName();
-                    
+
                     orderStatus.setText(orderStatus.getText() + " \n" + nexts);
-                    
+
                 }
 
-                
             }
 
         }
@@ -143,27 +202,26 @@ public class OrderUI extends JInternalFrame {
 
     // private class removeRecentOrder extends AbstractAction {
 
-    //     removeRecentOrder() {
-    //         super("remove the whole order");
-    //     }
+    // removeRecentOrder() {
+    // super("remove the whole order");
+    // }
 
-    //     @Override
-    //     public void actionPerformed(ActionEvent e) {
-    //         String nexts = "";
-    //         if (dishs.size() >= 1) {
+    // @Override
+    // public void actionPerformed(ActionEvent e) {
+    // String nexts = "";
+    // if (dishs.size() >= 1) {
 
-    //             dishs.remove(0);
+    // dishs.remove(0);
 
-    //             for (Dish next : dishs) {
-    //                 nexts = next.getName();
-                    
-    //             }
-    //             orderStatus.setText(orderStatus.getText() + " \n" + nexts);
+    // for (Dish next : dishs) {
+    // nexts = next.getName();
 
-                
-    //         }
+    // }
+    // orderStatus.setText(orderStatus.getText() + " \n" + nexts);
 
-    //     }
+    // }
+
+    // }
     // }
 
     private void setPosition(Component parent) {
@@ -182,7 +240,6 @@ public class OrderUI extends JInternalFrame {
         public void actionPerformed(ActionEvent e) {
             String nexts = "";
             od.addDish(new Dish(dish.getName()));
-            
 
             for (Dish next : od.getDishes()) {
                 nexts = next.getName();

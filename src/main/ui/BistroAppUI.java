@@ -12,6 +12,7 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.io.IOException;
 
 /**
  * Represents application's main window frame.
@@ -132,7 +133,6 @@ public class BistroAppUI extends JFrame {
 
     private class PlaceOrder extends AbstractAction {
 
-
         PlaceOrder() {
             super("Place a order");
 
@@ -144,18 +144,16 @@ public class BistroAppUI extends JFrame {
                     "What's your name?",
                     "Enter your name",
                     JOptionPane.QUESTION_MESSAGE);
-            // try {
-            if (name != null) {
-                Order od = new Order(name);
-                desktop.add(new OrderUI(od, BistroAppUI.this));
+            try {
+                if (name != null) {
+                    Order od = new Order(name);
+                    desktop.add(new OrderUI(od, BistroAppUI.this));
 
-                // }
-                // } catch (DuplicateSensorException e) {
-                // JOptionPane.showMessageDialog(null, e.getMessage(), "System Error",
-                // JOptionPane.ERROR_MESSAGE);
-                // }
+                }
+            } catch (IOException y) {
+                JOptionPane.showMessageDialog(null, y.getMessage(), "System Error",
+                        JOptionPane.ERROR_MESSAGE);
             }
         }
     }
-
 }
