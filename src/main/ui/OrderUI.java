@@ -22,8 +22,8 @@ import java.util.List;
 import java.util.ArrayList;
 
 public class OrderUI extends JInternalFrame {
-    private static final int WIDTH = 500;
-    private static final int HEIGHT = 300;
+    private static final int WIDTH = 750;
+    private static final int HEIGHT = 400;
     private static final int LOC = 100;
     private static int orderCount = 0;
     private Order od;
@@ -82,15 +82,31 @@ public class OrderUI extends JInternalFrame {
     private JScrollPane getScrollPane() {
         JPanel panel = new JPanel(new BorderLayout());
         JButton removeRecentOrder = new JButton(new RemoveRecentOrder());
+        JButton viewOrder = new JButton(new ViewOrder());
         panel.add(new JTextArea());
-        panel.add(new JPanel(new GridLayout(1, 0)) {
+        panel.add(new JPanel(new BorderLayout(10, 20)) {
             {
                 add(orderStatus);
-                add(removeRecentOrder);
+                add(removeRecentOrder, BorderLayout.EAST);
+                add(viewOrder, BorderLayout.SOUTH); 
+                
             }
         }, BorderLayout.PAGE_START);
         JScrollPane scrollPane = new JScrollPane(panel);
         return scrollPane;
+    }
+
+    private class ViewOrder extends AbstractAction {
+
+        ViewOrder() {
+            super("View the receipt");
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            //todo
+
+        }
     }
 
     private class RemoveRecentOrder extends AbstractAction {
@@ -150,7 +166,7 @@ public class OrderUI extends JInternalFrame {
     // }
 
     private void setPosition(Component parent) {
-        setLocation(LOC * orderCount, parent.getHeight() / 2 + LOC * orderCount / 5);
+        setLocation(LOC, parent.getHeight() / 2 - LOC);
     }
 
     private class OrderNow extends AbstractAction {
