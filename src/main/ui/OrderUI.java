@@ -82,15 +82,13 @@ public class OrderUI extends JInternalFrame {
         JPanel panel = new JPanel(new BorderLayout());
         JButton removeRecentOrder = new JButton(new RemoveRecentOrder());
         JButton viewOrder = new JButton(new ViewOrder());
-        JTextArea price = new  JTextArea();
         panel.add(new JTextArea());
         panel.add(new JPanel(new BorderLayout(10, 20)) {
             {
                 add(orderStatus);
                 add(removeRecentOrder, BorderLayout.EAST);
                 add(viewOrder, BorderLayout.SOUTH); 
-                //add(orderStatus, BorderLayout.WEST);
-                
+                 
             }
         }, BorderLayout.PAGE_START);
         JScrollPane scrollPane = new JScrollPane(panel);
