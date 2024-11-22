@@ -7,7 +7,13 @@ import java.awt.Component;
 
 import javax.swing.JInternalFrame;
 
-
+/**
+ * Represents the menu user interface as an internal frame.
+ * 
+ * MODIFIES:  The graphical user interface (GUI) components
+ * EFFECTS: Creates and displays an internal frame that represents the menu,
+ *          positioned relative to its parent component.
+ */
 public class MenuUI extends JInternalFrame {
     private static final int WIDTH = 175;
     private static final int HEIGHT = 250;

@@ -9,6 +9,12 @@ import java.awt.Graphics;
 
 import javax.swing.JPanel;
 
+/**
+ * Represents the menu information panel displaying available items.
+ * 
+ * MODIFIES: The graphical user interface (GUI) components
+ * EFFECTS: Draws a list of menu items on a JPanel with background color
+ */
 public class MenuInfoUI extends JPanel {
     private static final int WIDTH = 100;
     private static final int HEIGHT = 300;
@@ -20,12 +26,27 @@ public class MenuInfoUI extends JPanel {
 
     private Color fillColor;
 
+    /**
+     * Constructs a MenuInfoUI panel with default settings.
+     * 
+     * MODIFIES: this
+     * EFFECTS: Sets the preferred size of the panel and initializes the background
+     * color
+     */
     public MenuInfoUI() {
 
         fillColor = Color.white;
         setPreferredSize(new Dimension(WIDTH, HEIGHT));
     }
 
+    /**
+     * Paints the menu information on the panel.
+     * 
+     * REQUIRE: The Graphics object must be non-null
+     * MODIFIES: g
+     * EFFECTS: Fills the panel background with the specified color and draws menu
+     * items
+     */
     @Override
     public void paint(Graphics g) {
         super.paint(g);
@@ -36,6 +57,14 @@ public class MenuInfoUI extends JPanel {
         drawing(g);
     }
 
+    /**
+     * Draws all the menu items on the panel.
+     * 
+     * REQUIRE: The Graphics object must be non-null
+     * MODIFIES: g
+     * EFFECTS: Calls `draw` to render each menu item at the specified vertical
+     * positions
+     */
     private void drawing(Graphics g) {
         draw(g, chickenBurger, 20);
         draw(g, fishBurger, 40);
@@ -43,6 +72,17 @@ public class MenuInfoUI extends JPanel {
         draw(g, hamburger, 80);
     }
 
+    /**
+     * Draws a single string on the panel at the specified vertical position.
+     * 
+     * REQUIRE: The Graphics object must be non-null, and `s` must not be null
+     * MODIFIES: g
+     * EFFECTS: Renders the string `s` on the panel at the specified vertical gap
+     * 
+     * @param g   The Graphics object used for rendering
+     * @param s   The string to be drawn
+     * @param gap The vertical position of the string
+     */
     private void draw(Graphics g, String s, int gap) {
 
         g.drawChars(s.toCharArray(),

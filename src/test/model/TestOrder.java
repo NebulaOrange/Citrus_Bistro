@@ -17,7 +17,7 @@ public class TestOrder {
     @BeforeEach
     void runBefore() {
         testOrder = new Order("Orange");
-        humburger = new Dish("hamburger");
+        humburger = new Dish("Hamburger");
     }
 
     @Test
@@ -56,9 +56,9 @@ public class TestOrder {
 
     @Test
     void testdeleteMultipleOrder() {
-        chickenBurger = new Dish("chickenBurger");
-        fishBurger = new Dish("fishBurger");
-        chickenWrap = new Dish("chickenWrap");
+        chickenBurger = new Dish("ChickenBurger");
+        fishBurger = new Dish("FishBurger");
+        chickenWrap = new Dish("ChickenWrap");
 
         testOrder.addDish(humburger);
         testOrder.addDish(chickenBurger);
@@ -85,9 +85,9 @@ public class TestOrder {
 
     @Test
     void testaddMultipleOrder() {
-        chickenBurger = new Dish("chickenBurger");
-        fishBurger = new Dish("fishBurger");
-        chickenWrap = new Dish("chickenWrap");
+        chickenBurger = new Dish("ChickenBurger");
+        fishBurger = new Dish("FishBurger");
+        chickenWrap = new Dish("ChickenWrap");
 
         testOrder.addDish(humburger);
         testOrder.addDish(chickenBurger);

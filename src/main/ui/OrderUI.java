@@ -26,6 +26,13 @@ import persistence.JsonWriter;
 import java.util.List;
 import java.util.ArrayList;
 
+/**
+ * Represents the UI for managing orders in the BistroApp.
+ *
+ * MODIFIES: The graphical user interface (GUI) components and order data
+ * EFFECTS: Creates and displays an internal frame for managing orders,
+ * including buttons to view, save, load, and modify orders.
+ */
 public class OrderUI extends JInternalFrame {
     private static final int WIDTH = 700;
     private static final int HEIGHT = 400;
@@ -42,6 +49,19 @@ public class OrderUI extends JInternalFrame {
     private Dish dish3;
     private List<Dish> dishs;
 
+    /**
+     * Constructs an OrderUI instance for a given order and attaches it to a parent
+     * component.
+     *
+     * REQUIRES: od != null && parent != null
+     * MODIFIES: this
+     * EFFECTS: Initializes the order UI with buttons and a scrollable text area
+     * for managing the specified order.
+     *
+     * @param od     The order associated with this UI
+     * @param parent The parent component to which this UI is attached
+     * @throws FileNotFoundException If the JSON store file cannot be accessed
+     */
     public OrderUI(Order od, Component parent) throws FileNotFoundException {
         super(od.getName() + "'s order", true, true, false, false);
         jsonWriter = new JsonWriter(JSON_STORE);
@@ -64,11 +84,24 @@ public class OrderUI extends JInternalFrame {
         setVisible(true);
     }
 
+    /**
+     * Initializes the text area for displaying order status.
+     *
+     * MODIFIES: this
+     * EFFECTS: Creates a non-editable text area for order status updates.
+     */
     private void orderStatus() {
         orderStatus = new JTextArea();
         orderStatus.setEditable(false);
     }
 
+    /**
+     * Configures and adds buttons for order operations to the UI.
+     *
+     * MODIFIES:  this
+     * EFFECTS: Adds buttons for placing orders and a scrollable panel
+     *          to the content pane of this frame.
+     */
     private void getCp() {
         JButton orderButtom = new JButton(new OrderNow(dish));
         JButton orderButtom1 = new JButton(new OrderNow(dish1));
@@ -87,6 +120,15 @@ public class OrderUI extends JInternalFrame {
         cp.add(scrollPane, BorderLayout.CENTER);
     }
 
+    /**
+     * Creates and configures a scrollable pane for order-related operations.
+     *
+     * MODIFIES:  this
+     * EFFECTS: Creates a scroll pane containing buttons for viewing, saving, loading,
+     *          and removing orders, as well as a text area for displaying order information.
+     *
+     * @return A JScrollPane containing the UI components
+     */
     private JScrollPane getScrollPane() {
         JPanel panel = new JPanel(new BorderLayout());
         JButton removeRecentOrder = new JButton(new RemoveRecentOrder());
@@ -108,6 +150,12 @@ public class OrderUI extends JInternalFrame {
         return scrollPane;
     }
 
+    /**
+     * Action to save the current order to a JSON file.
+     *
+     * MODIFIES:  JSON_STORE
+     * EFFECTS: Writes the current order to the specified JSON file.
+     */
     private class SaveOrder extends AbstractAction {
 
         SaveOrder() {
@@ -127,6 +175,12 @@ public class OrderUI extends JInternalFrame {
         }
     }
 
+    /**
+     * Action to load an order from a JSON file.
+     *
+     * MODIFIES: this, od
+     * EFFECTS: Loads an order from the specified JSON file and updates the UI with its contents.
+     */
     private class LoadOrder extends AbstractAction {
 
         LoadOrder() {
@@ -155,6 +209,12 @@ public class OrderUI extends JInternalFrame {
         }
     }
 
+    /**
+     * Action to view the receipt of the current order.
+     *
+     * MODIFIES:  orderStatus
+     * EFFECTS: Appends the final price of the current order to the order status text area.
+     */
     private class ViewOrder extends AbstractAction {
 
         ViewOrder() {
@@ -170,6 +230,12 @@ public class OrderUI extends JInternalFrame {
         }
     }
 
+    /**
+     * Action to remove the most recently added dish from the current order.
+     *
+     * MODIFIES: this
+     * EFFECTS: Removes the most recent dish from the order and updates the order status text area.
+     */
     private class RemoveRecentOrder extends AbstractAction {
 
         RemoveRecentOrder() {
@@ -223,10 +289,27 @@ public class OrderUI extends JInternalFrame {
     // }
     // }
 
+
+    /**
+     * Positions this order UI relative to the parent component.
+     *
+     * REQUIRE: parent != null
+     * MODIFIES:  this
+     * EFFECTS: Sets the location of the UI within the parent component.
+     *
+     * @param parent The parent component to which this UI is attached
+     */
     private void setPosition(Component parent) {
         setLocation(LOC / 2, parent.getHeight() / 2 - LOC);
     }
 
+
+    /**
+     * Action to add a specified dish to the current order.
+     *
+     * MODIFIES: od, orderStatus
+     * EFFECTS: Adds the specified dish to the order and updates the order status text area.
+     */
     private class OrderNow extends AbstractAction {
         Dish dish = new Dish("Hambuerger");
 

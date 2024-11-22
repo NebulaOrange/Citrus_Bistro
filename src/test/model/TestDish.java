@@ -16,10 +16,10 @@ public class TestDish {
 
     @BeforeEach
     void runBefore() {
-        testDish = new Dish("hamburger");
-        testDishWithfish = new Dish("fishBurger");
-        testDishWithChicken = new Dish("chickenBurger");
-        testDishWithChickens = new Dish("chickenWrap");
+        testDish = new Dish("Hamburger");
+        testDishWithfish = new Dish("FishBurger");
+        testDishWithChicken = new Dish("ChickenBurger");
+        testDishWithChickens = new Dish("ChickenWrap");
         testDishWithNothing = new Dish("Nothing");
         
     }
@@ -28,10 +28,10 @@ public class TestDish {
     void testConstructor() {
 
         assertEquals(0, testDish.getPrice(),0.001);
-        assertEquals("hamburger", testDish.getName());
+        assertEquals("Hamburger", testDish.getName());
 
         assertEquals(0, testDishWithfish.getPrice(),0.001);
-        assertEquals("fishBurger", testDishWithfish.getName());
+        assertEquals("FishBurger", testDishWithfish.getName());
 
         assertEquals(0, testDishWithNothing.getPrice(),0.001);
         assertEquals("Nothing", testDishWithNothing.getName());

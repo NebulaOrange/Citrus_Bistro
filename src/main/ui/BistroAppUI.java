@@ -30,25 +30,29 @@ public class BistroAppUI extends JFrame {
     private String name;
     
     
-
+    /**
+     * Constructs the BistroAppUI window and initializes its components.
+     * 
+     * MODIFIES: this
+     * EFFECTS: Initializes and sets up fields, graphics, menu, and button panel
+     */
     public BistroAppUI() {
         super("BistroApp");
-        
-
         initializeFields();
-        
         initializeGraphics();
         menu();
-        
         addButtonPanel();
 
     }
 
+    /**
+     * Initializes and adds the main menu interface to the application.
+     * 
+     * MODIFIES: this
+     * EFFECTS:  Creates and adds the main menu interface to the desktop pane
+     */
     private void menu() {
-
-        addMenu();
-       
-
+        addMenu();   
     }
 
     /**
@@ -112,6 +116,13 @@ public class BistroAppUI extends JFrame {
         
     }
 
+    /**
+     * Adds an image label to the desktop pane.
+     * 
+     * REQUIRE: An image file at "./data/7186445.jpg" must exist
+     * MODIFIES: this
+     * EFFECTS:  Scales the image and adds it to the desktop as a label
+     */
     private void getImageLabel() {
         ImageIcon cutie = new ImageIcon("./data/7186445.jpg");
         Image image = cutie.getImage();
@@ -163,6 +174,13 @@ public class BistroAppUI extends JFrame {
         new BistroAppUI();
     }
 
+
+    /**
+     * Represents the action to be taken when the user places an order.
+     * 
+     * MODIFIES: this
+     * EFFECTS:  Prompts the user for their name, creates a new order, and adds it to the desktop
+     */
     private class PlaceOrder extends AbstractAction {
 
         PlaceOrder() {
@@ -179,10 +197,10 @@ public class BistroAppUI extends JFrame {
             try {
                 if (name != null) {
                     Order od = new Order(name);
-                    OrderUI Ui = new OrderUI(od, BistroAppUI.this);
+                    OrderUI ui = new OrderUI(od, BistroAppUI.this);
                     //desktop.add(new OrderUI(od, BistroAppUI.this));
-                    desktop.add(Ui);
-                    Ui.toFront();
+                    desktop.add(ui);
+                    ui.toFront();
 
                 }
             } catch (IOException y) {
