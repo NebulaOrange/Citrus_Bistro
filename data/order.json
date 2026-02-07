@@ -1,4 +1,8 @@
 {
-    "name": "Orange",
-    "Dish": [{"name": "chickenBurger"}]
+    "name": "eric",
+    "Dish": [
+        {"name": "FishBurger"},
+        {"name": "FishBurger"},
+        {"name": "ChickenWrap"}
+    ]
 }
